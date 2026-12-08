@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071525"><meta name="description" content="AI Video Studio - mobile-first video creation workspace">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>AI Video Studio</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">✦</div><div><b>AI VIDEO STUDIO</b><small>CREATIVE WORKSPACE</small></div></div>
+  <button id="installBtn" class="install hidden">Install App</button>
+  <button id="menuBtn" class="iconbtn" aria-label="Menu">☰</button>
+</header>
+<main>
+<section class="hero">
+ <div class="eyebrow"><span class="pulse"></span> MOBILE CREATOR STUDIO</div>
+ <h1>Create your<br><span>next story.</span></h1>
+ <p>Turn ideas and images into cinematic video projects.</p>
+ <div class="hero-actions"><button class="primary" data-go="create">＋ New project</button><button class="secondary" data-go="projects">My projects</button></div>
+ <div class="hero-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="screen-card"><div class="screen-top"><i></i><i></i><i></i><span>PREVIEW</span></div><div class="mountain"><div class="sun"></div></div><div class="screen-foot"><span>YOUR NEXT SCENE</span><b>00:10</b></div></div><div class="float-tag">✦ CINEMATIC AI</div></div>
+</section>
+<section id="create" class="panel">
+ <div class="section-head"><div><div class="eyebrow">WORKSPACE / 01</div><h2>Create video</h2></div><span class="step">01 — 03</span></div>
+ <div class="tabs"><button class="tab active" data-mode="text">✎ Text to Video</button><button class="tab" data-mode="image">▧ Image to Video</button></div>
+ <label class="field-label" for="prompt">Describe your scene</label>
+ <textarea id="prompt" rows="4" placeholder="ဥပမာ - A cinematic aerial shot over ancient Bagan temples at sunrise, golden mist, realistic film look..."></textarea>
+ <div class="field-row"><label class="field-label">Duration</label><label class="field-label">Aspect ratio</label></div>
+ <div class="field-row"><select id="duration"><option value="5">5 seconds</option><option value="10" selected>10 seconds</option><option value="15">15 seconds</option></select><select id="ratio"><option value="9:16">9:16 · Shorts / TikTok</option><option value="16:9">16:9 · YouTube</option><option value="1:1">1:1 · Square</option></select></div>
+ <label class="field-label" for="motion">Camera movement</label>
+ <select id="motion"><option>Slow cinematic push-in</option><option>Drone aerial movement</option><option>Tracking shot</option><option>Slow orbit around subject</option><option>Handheld documentary</option><option>Static locked camera</option><option>Low-angle dolly forward</option></select>
+ <div id="imageUpload" class="upload hidden"><input type="file" id="imageFile" accept="image/*"><div class="upload-icon">＋</div><b>Choose reference image</b><small>JPG / PNG / WEBP · Stored on this device for this session</small><img id="imagePreview" alt="Selected reference image" class="preview hidden"></div>
+ <div class="notice"><b>Generation connection</b><p>This starter PWA prepares your prompt and project. Actual AI rendering needs a connected provider with available free quota. No paid service is called automatically.</p></div>
+ <button id="prepareBtn" class="primary full">✦ Prepare video prompt</button>
+ <div id="result" class="result hidden"><div class="result-head"><b>YOUR VIDEO PROMPT</b><button id="copyBtn" class="mini">Copy</button></div><pre id="outputPrompt"></pre><p class="muted">Ready to send to a supported AI video generator.</p></div>
+</section>
+<section id="projects" class="panel">
+ <div class="section-head"><div><div class="eyebrow">LIBRARY / 02</div><h2>My projects</h2></div><button id="clearBtn" class="mini">Clear</button></div>
+ <div id="projectList" class="empty"><div class="empty-icon">▤</div><b>No projects yet</b><p>Your saved prompt projects will appear here.</p></div>
+</section>
+<section class="panel tools-panel">
+ <div class="eyebrow">CREATOR TOOLS / 03</div><h2>Production tools</h2>
+ <div class="tool-grid"><div class="tool"><span>🎬</span><b>Clip planner</b><small>Plan scenes and durations</small></div><div class="tool"><span>🎙</span><b>Voice-over</b><small>Prepare narration text</small></div><div class="tool"><span>🎵</span><b>Audio notes</b><small>Plan music and ambience</small></div><div class="tool"><span>⬇</span><b>Export project</b><small>Save your project JSON</small></div></div>
+ <button id="exportBtn" class="secondary full">Export project backup</button>
+</section>
+</main>
+<nav class="bottomnav"><button data-go="create" class="navactive"><span>✦</span>Create</button><button data-go="projects"><span>▤</span>Projects</button><button data-go="tools"><span>⚙</span>Tools</button></nav>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
